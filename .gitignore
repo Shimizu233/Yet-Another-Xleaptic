@@ -1,0 +1,24 @@
+.inner/
+
+# JavaScript
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.metro-health-check*
+*.jsbundle
+/coverage/
+
+# Android / IDE
+build/
+.gradle/
+.idea/
+.kotlin/
+.cxx/
+local.properties
+*.iml
+*.hprof
+*.keystore
+!debug.keystore
+
+# OS
+.DS_Store

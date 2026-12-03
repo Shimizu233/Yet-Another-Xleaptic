@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">YAXleaptic</string>
+    <string name="ring_control_label">YAX 手势控制</string>
+    <string name="ring_control_description">仅在你主动绑定后，将 Leaptic 戒指手势转换为点按、滑屏、打开应用或媒体控制。注入前会检查锁屏、焦点窗口和目标应用。</string>
+</resources>

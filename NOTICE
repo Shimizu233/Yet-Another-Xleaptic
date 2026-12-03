@@ -1,0 +1,12 @@
+YAXleaptic / Yet-Another-Xleaptic
+
+This product contains TypeScript and Kotlin adaptations of behavior from:
+  xleaptic — https://github.com/uiharuayako/xleaptic
+  Reference revision: adbe51e07b7eb8bcb0f965b8d661d30642770f88
+  Licensed under the Apache License, Version 2.0.
+
+The new implementation uses a different application ID (yet.another.xleaptic)
+and does not contain the original handwritten Java source files.
+
+The separately cloned leaptic-sync Swift repository was consulted only as
+protocol reference material. No Swift source is included in this product.
