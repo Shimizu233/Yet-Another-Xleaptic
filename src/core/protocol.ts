@@ -1,3 +1,8 @@
+/*
+ * Adapted from xleaptic (https://github.com/uiharuayako/xleaptic).
+ * Upstream license: Apache-2.0; see LICENSE-APACHE and NOTICE.
+ * Modification: cross-language TypeScript implementation for YAXleaptic.
+ */
 export const TAP_WINDOW_MS = 450;
 export const EVENT_MODE = 9;
 

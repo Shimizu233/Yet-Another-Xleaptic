@@ -37,13 +37,13 @@ android/app/build/outputs/apk/debug/app-debug.apk
 android/app/build/outputs/apk/release/app-release.apk
 ```
 
-日常开发用 debug；主人直接安装测试用 **release**。当前 release 仅复用模板调试签名并关闭混淆，不是正式发布包。
+日常开发用 debug；脱离电脑直接安装测试用 **release**。当前 release 仅复用模板调试签名并关闭混淆，不是正式发布包。
 
 SDK 路径通过 `ANDROID_HOME` / `ANDROID_SDK_ROOT` 或本机 `android/local.properties` 提供；后者已被 Git 忽略。提交不包含内部目录 `.inner/`。
 
 ## 手机测试顺序
 
-逐项验收请使用 [TESTING.md](TESTING.md)；下面是快速上手顺序。
+逐项测试请使用 [TESTING.md](TESTING.md)；下面是快速上手顺序。
 
 1. 安装 debug APK，打开系统蓝牙。Android 12+ 允许“附近设备”；Android 8–11 还需定位权限并打开系统定位。
 2. 点 **扫描戒指**，选择自己的 Leaptic 设备并等待“戒指已连接”。如果列表有很多设备，可根据名称、地址或先断开其他蓝牙设备辅助辨认。
@@ -77,3 +77,13 @@ adb logcat -s YAXleaptic:I YAXleapticAction:I ReactNativeJS:I
 ```
 
 同时记录 App 内“运行日志”、手机 Android 版本、戒指固件、具体操作和预期/实际动作，能最快定位问题。
+
+## 许可证与上游
+
+本项目的原创代码使用 [MIT License](LICENSE)。
+
+本项目包含对 [uiharuayako/xleaptic](https://github.com/uiharuayako/xleaptic) 的跨语言直接改编，参考提交为 `adbe51e07b7eb8bcb0f965b8d661d30642770f88`。这些衍生文件及其对应测试继续适用 [Apache License 2.0](LICENSE-APACHE)，并带有指向 [NOTICE](NOTICE) 的修改说明；**MIT 不覆盖或替代这部分上游义务**。
+
+React Native CLI 模板及默认资源适用 [React Native MIT License](LICENSE-REACT-NATIVE)。各构建依赖仍分别遵循其自身许可证。
+
+直接分发的 APK 也在 `assets/licenses/` 内包含上述许可与 NOTICE 文本。

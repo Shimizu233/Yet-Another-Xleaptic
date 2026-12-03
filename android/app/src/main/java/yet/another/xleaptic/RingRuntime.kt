@@ -1,3 +1,8 @@
+/*
+ * Adapted from xleaptic's GattLink transport.
+ * Upstream license: Apache-2.0; see LICENSE-APACHE and NOTICE.
+ * Modifications: Kotlin rewrite, native event transport and state snapshots.
+ */
 package yet.another.xleaptic
 
 import android.annotation.SuppressLint

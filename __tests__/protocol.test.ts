@@ -1,3 +1,8 @@
+/*
+ * Test behavior adapted from xleaptic's protocol and touch tests.
+ * Upstream license: Apache-2.0; see LICENSE-APACHE and NOTICE.
+ * Modification: TypeScript/Jest port with additional binary/config coverage.
+ */
 import {base64ToBytes, bytesToBase64} from '../src/core/base64';
 import {
   buttonEvent,

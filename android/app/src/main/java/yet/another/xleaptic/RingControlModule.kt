@@ -1,3 +1,8 @@
+/*
+ * Contains adaptations of xleaptic's GestureActions dispatch behavior.
+ * Upstream license: Apache-2.0; see LICENSE-APACHE and NOTICE.
+ * Modifications: Kotlin TurboModule actions and independent broadcast contract.
+ */
 package yet.another.xleaptic
 
 import android.accessibilityservice.AccessibilityServiceInfo

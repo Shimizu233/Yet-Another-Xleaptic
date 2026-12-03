@@ -1,3 +1,8 @@
+/*
+ * Contains adaptations of xleaptic's RingClient and GesturePanel behavior.
+ * Upstream license: Apache-2.0; see LICENSE-APACHE and NOTICE.
+ * Modifications: TypeScript native-port boundary, recovery and reconciliation.
+ */
 import {DeviceEventEmitter} from 'react-native';
 import type {EmitterSubscription} from 'react-native';
 import {base64ToBytes, bytesToBase64} from './base64';

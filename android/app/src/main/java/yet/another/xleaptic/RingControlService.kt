@@ -1,3 +1,8 @@
+/*
+ * Adapted from xleaptic's RingControlService accessibility safety gate.
+ * Upstream license: Apache-2.0; see LICENSE-APACHE and NOTICE.
+ * Modifications: Kotlin rewrite and YAXleaptic result reporting.
+ */
 package yet.another.xleaptic
 
 import android.accessibilityservice.AccessibilityService
