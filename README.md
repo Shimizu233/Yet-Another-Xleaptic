@@ -1,6 +1,6 @@
 # YAXleaptic
 
-Leaptic 戒指的独立 Android 手势控制原型。包名 **`yet.another.xleaptic`**，可与原 `io.github.xleaptic` 同时安装；不读取或覆盖原应用数据。
+Leaptic 戒指的独立 Android / Windows 手势控制原型。Android 包名 **`yet.another.xleaptic`**，可与原 `io.github.xleaptic` 同时安装；不读取或覆盖原应用数据。
 
 ## 当前原型功能
 
@@ -13,7 +13,9 @@ Leaptic 戒指的独立 Android 手势控制原型。包名 **`yet.another.xleap
 - 可开启仅预览模式；编辑绑定期间也会拦截真实手势，避免配置时误执行。显式“测试动作”不受预览拦截。
 - App 内日志显示连接、识别和执行结果。
 
-不包含健康记录、后台健康同步、闹钟或 Swift 上游的消息推送/实时心率等额外功能。Windows 尚未实现。
+不包含健康记录、后台健康同步、闹钟或 Swift 上游的消息推送/实时心率等额外功能。
+
+Windows 初步实现位于 [windows/](windows/README.md)：Electron + 共享 TypeScript 协议核心 + .NET WinRT/Win32 助手，支持具名设备扫描、BLE 直连、六手势快捷键、默认预览和原模式恢复。首版不包含 HID 提权、局域网中继、安装器或代码签名，且尚未经过真实戒指验证。
 
 ## 构建
 
@@ -39,6 +41,18 @@ android/app/build/outputs/apk/release/app-release.apk
 ```
 
 日常开发用 debug；脱离电脑直接安装测试用 **release**。当前 release 仅复用模板调试签名并关闭混淆，不是正式发布包。
+
+### Windows 原型
+
+需要 Windows 10 2004 或更新版本、.NET 8 SDK：
+
+```powershell
+pnpm windows:typecheck
+pnpm windows:build
+pnpm windows:start
+```
+
+详细使用顺序、快捷键语法和安全边界见 [Windows 原型说明](windows/README.md)。`windows:start` 会打开桌面窗口；当前命令是开发构建流程，不生成 Release 或安装包。
 
 SDK 路径通过 `ANDROID_HOME` / `ANDROID_SDK_ROOT` 或本机 `android/local.properties` 提供；后者已被 Git 忽略。提交不包含内部目录 `.inner/`。
 
@@ -83,7 +97,7 @@ adb logcat -s YAXleaptic:I YAXleapticAction:I ReactNativeJS:I
 
 本项目的原创代码使用 [MIT License](LICENSE)。
 
-本项目包含对 [uiharuayako/xleaptic](https://github.com/uiharuayako/xleaptic) 的跨语言直接改编，参考提交为 `adbe51e07b7eb8bcb0f965b8d661d30642770f88`。这些衍生文件及其对应测试继续适用 [Apache License 2.0](LICENSE-APACHE)，并带有指向 [NOTICE](NOTICE) 的修改说明；**MIT 不覆盖或替代这部分上游义务**。
+本项目包含对 [uiharuayako/xleaptic](https://github.com/uiharuayako/xleaptic) 的跨语言直接改编，参考提交包括 `adbe51e07b7eb8bcb0f965b8d661d30642770f88` 与 `f0fc5cabe5e42cb1e1aeab66dd5ccb7e826cc7ea`（v0.3.1）。这些衍生文件及其对应测试继续适用 [Apache License 2.0](LICENSE-APACHE)，并带有指向 [NOTICE](NOTICE) 的修改说明；**MIT 不覆盖或替代这部分上游义务**。
 
 React Native CLI 模板及默认资源适用 [React Native MIT License](LICENSE-REACT-NATIVE)。各构建依赖仍分别遵循其自身许可证。
 

@@ -22,3 +22,8 @@ local.properties
 
 # OS
 .DS_Store
+
+# Windows 桌面原型
+windows/dist/
+windows/native/bin/
+windows/native/obj/

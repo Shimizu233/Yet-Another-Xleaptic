@@ -4,10 +4,13 @@
   "private": true,
   "scripts": {
     "android": "react-native run-android",
-    "lint": "eslint .",
+    "lint": "eslint . --ignore-pattern windows/dist",
     "start": "react-native start",
     "test": "jest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "windows:build": "node windows/build.mjs",
+    "windows:start": "node windows/build.mjs && electron windows/dist/main.js",
+    "windows:typecheck": "tsc -p windows/tsconfig.json --noEmit"
   },
   "dependencies": {
     "react": "19.3.0",
@@ -29,8 +32,11 @@
     "@react-native/metro-config": "0.88.1",
     "@react-native/typescript-config": "0.88.1",
     "@types/jest": "^29.5.13",
+    "@types/node": "26.6.11",
     "@types/react": "^19.2.0",
     "@types/react-test-renderer": "^19.1.0",
+    "electron": "45.6.0",
+    "esbuild": "0.28.2",
     "eslint": "^8.19.0",
     "jest": "^29.6.3",
     "prettier": "2.8.8",

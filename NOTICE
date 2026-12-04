@@ -41,6 +41,11 @@ Upstream-to-current mapping:
   -> windows/native/BluetoothRing.cs
 - desktop/src/keyboard/windows.rs (Win32 SendInput dispatch and safety checks)
   -> windows/native/Keyboard.cs
+- desktop/src/keyboard.rs shortcut grammar
+  -> windows/lib/keybind.ts
+- desktop/src/protocol.rs touch grouping and RingClient/GesturePanel mode behavior
+  -> windows/lib/ringSession.ts, windows/lib/mode.ts, windows/lib/recovery.ts
+  -> windows/lib/actions.ts
 
 Modified/adapted files carry a prominent header pointing to this NOTICE and
 LICENSE-APACHE. Changes include the TypeScript/Kotlin/C# rewrites, new native

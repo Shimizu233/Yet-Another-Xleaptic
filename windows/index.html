@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>YAXleaptic Windows 原型</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>YAXleaptic <span class="tag">Windows 原型</span></h1>
+        <p class="subtitle">先看预览，确认无误后再关闭预览把戒指手势变成按键。</p>
+      </div>
+      <div id="status" class="status">正在读取状态…</div>
+    </header>
+
+    <main>
+      <div id="banners" class="banners"></div>
+
+      <section class="card">
+        <h2><span class="step">1</span> 扫描与连接</h2>
+        <div class="row">
+          <button id="scan" type="button">扫描附近设备</button>
+          <button id="stop-scan" type="button" class="ghost">停止扫描</button>
+          <button id="disconnect" type="button" class="ghost">断开连接</button>
+          <button id="restart-native" type="button" class="ghost">重启原生助手</button>
+        </div>
+        <p id="native-hint" class="hint"></p>
+        <ul id="devices" class="devices"></ul>
+      </section>
+
+      <section class="card">
+        <h2><span class="step">2</span> 自定义手势</h2>
+        <label class="check">
+          <input id="custom" type="checkbox" />
+          <span>启用自定义手势（写入 EVENT_MODE = 9，关闭时恢复原模式）</span>
+        </label>
+        <label class="check">
+          <input id="preview" type="checkbox" />
+          <span>预览：只识别手势、只写日志，不发送任何按键（默认开启）</span>
+        </label>
+        <p id="mode-line" class="hint"></p>
+      </section>
+
+      <section class="card">
+        <h2><span class="step">3</span> 六手势快捷键</h2>
+        <p class="hint">
+          格式：<code>Ctrl/Alt/Shift + 主键</code>，主键支持 PageUp、PageDown、方向键、Home、End、
+          Insert、Delete、Space、Enter、Esc、Tab、Backspace、A–Z、0–9、F1–F24。留空表示不绑定。
+          手动测试会倒计时 3 秒，请在这段时间把目标窗口切到前台。
+        </p>
+        <p id="binding-hint" class="hint"></p>
+        <table class="bindings">
+          <thead>
+            <tr>
+              <th>手势</th>
+              <th>快捷键</th>
+              <th>状态</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="binding-rows"></tbody>
+        </table>
+        <div class="row">
+          <button id="reset-bindings" type="button" class="ghost">恢复默认绑定</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="step">4</span> 运行日志</h2>
+        <div class="row">
+          <button id="clear-log" type="button" class="ghost">清空日志</button>
+        </div>
+        <div id="log" class="log"></div>
+      </section>
+    </main>
+
+    <div id="countdown" class="countdown" hidden>
+      <strong id="countdown-number">3</strong>
+      <span id="countdown-text">秒后发送按键，请切换到目标窗口</span>
+    </div>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
