@@ -421,6 +421,8 @@ object RingRuntime {
   }
 
   private fun emitDevice(address: String, name: String, rssi: Int?, source: String) {
+    // A later advertisement may supply a name; only then will this address be emitted.
+    if (name.isBlank()) return
     val event = Arguments.createMap()
     val device = Arguments.createMap()
     device.putString("address", address)

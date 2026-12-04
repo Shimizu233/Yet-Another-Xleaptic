@@ -38,6 +38,7 @@ import {
 } from './src/core/config';
 import type {ConnectionState, DeviceItem} from './src/native/events';
 import {ActionEditor} from './src/ui/ActionEditor';
+import {hasDisplayableDeviceName} from './src/core/devices';
 
 function App() {
   return (
@@ -169,7 +170,11 @@ function AppContent() {
           setActiveAddress('');
         }
       },
-      onDevice: device => setDevices(previous => ({...previous, [device.address]: device})),
+      onDevice: device => {
+        if (hasDisplayableDeviceName(device.name)) {
+          setDevices(previous => ({...previous, [device.address]: device}));
+        }
+      },
       onLog: appendLog,
       onGesture: handleGesture,
       onAccessibility: setAccessibility,
