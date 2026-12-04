@@ -135,7 +135,11 @@ internal sealed class BridgeSession
             case "stopScan":
             {
                 var wasRunning = await StopScanAsync().ConfigureAwait(false);
-                _publisher.State(LinkState.Idle, wasRunning ? "已停止扫描。" : "当前没有正在进行的扫描。");
+                // A redundant stop must not turn a live READY connection into a fake IDLE.
+                if (wasRunning)
+                {
+                    _publisher.State(LinkState.Idle, "已停止扫描。");
+                }
                 _output.Ok(id, new Dictionary<string, object?>(1) { ["stopped"] = wasRunning });
                 return true;
             }

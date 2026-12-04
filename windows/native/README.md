@@ -35,7 +35,7 @@ stderr 仅供人看。stdin 关闭时停止扫描、断开连接后退出。
 | 命令 | 参数 | 说明 |
 |---|---|---|
 | `scan` | `durationMs?`（默认 15000，夹在 1000..300000） | 立即 ok，随后异步发 `state` SCANNING / `device` / 到期或停止时 `state` IDLE |
-| `stopScan` | — | 停止扫描并回 ok，随后 `state` IDLE |
+| `stopScan` | — | 实际停止扫描时发 `state` IDLE 并回 ok；空操作不改写连接状态 |
 | `connect` | `address`、`addressType?`（`Public`/`Random`） | 先停扫描、断开旧连接，订阅完成后发 READY 再回 ok；失败时发 `IDLE`（带 address）再回 error |
 | `disconnect` | — | 尽力关通知、解事件、释放 service/session/device，回 ok |
 | `write` | `data`（base64，恰好 16 字节） | 按 TX 属性选 with/without response；ok 表示 GATT 写完成 |
