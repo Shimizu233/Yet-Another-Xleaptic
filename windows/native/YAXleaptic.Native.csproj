@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- WinRT projections for Bluetooth LE ship with the Windows SDK targeting pack. -->
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <AssemblyName>YAXleaptic.Native</AssemblyName>
+    <RootNamespace>YAXleaptic.Native</RootNamespace>
+    <!-- Win32 INPUT layout is asserted at startup and in self-test mode. -->
+    <PlatformTarget>x64</PlatformTarget>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Product>YAXleaptic Native Helper</Product>
+    <Description>BLE command transport and SendInput keyboard bridge for YAXleaptic on Windows.</Description>
+    <Copyright>YAXleaptic contributors. Original code MIT; xleaptic adaptations Apache-2.0.</Copyright>
+  </PropertyGroup>
+
+</Project>

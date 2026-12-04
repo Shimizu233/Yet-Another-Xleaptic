@@ -10,7 +10,7 @@ in LICENSE-APACHE. Both license notices must be retained where applicable.
 
 XLEAPTIC DERIVATIONS
 
-This product contains direct cross-language TypeScript and Kotlin adaptations of:
+This product contains direct cross-language TypeScript, Kotlin and C# adaptations of:
   xleaptic — https://github.com/uiharuayako/xleaptic
   Reference revisions: adbe51e07b7eb8bcb0f965b8d661d30642770f88
   and f0fc5cabe5e42cb1e1aeab66dd5ccb7e826cc7ea (v0.3.1).
@@ -37,11 +37,16 @@ Upstream-to-current mapping:
   -> __tests__/protocol.test.ts
 - GesturePanel.java preview-only gesture handling
   -> App.tsx
+- desktop/src/ble.rs (Windows WinRT BLE transport)
+  -> windows/native/BluetoothRing.cs
+- desktop/src/keyboard/windows.rs (Win32 SendInput dispatch and safety checks)
+  -> windows/native/Keyboard.cs
 
 Modified/adapted files carry a prominent header pointing to this NOTICE and
-LICENSE-APACHE. Changes include the TypeScript/Kotlin rewrite, a new native
-module boundary, independent application ID yet.another.xleaptic, revised mode
-recovery/reconciliation and a new React Native user interface.
+LICENSE-APACHE. Changes include the TypeScript/Kotlin/C# rewrites, new native
+module and JSON-lines helper boundaries, independent application ID
+yet.another.xleaptic, revised mode recovery/reconciliation, a React Native user
+interface and a Windows desktop prototype.
 
 REACT NATIVE TEMPLATE
 
