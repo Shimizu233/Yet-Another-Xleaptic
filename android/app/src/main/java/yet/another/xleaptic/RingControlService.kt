@@ -95,7 +95,7 @@ class RingControlService : AccessibilityService() {
     val path = Path().apply { moveTo(startX.toFloat(), startY.toFloat()) }
     val tap = startX == endX && startY == endY
     if (!tap) path.lineTo(endX.toFloat(), endY.toFloat())
-    val stroke = GestureDescription.StrokeDescription(path, 0, if (tap) 65 else 320)
+    val stroke = GestureDescription.StrokeDescription(path, 0, if (tap) 65 else 150)
     val description = GestureDescription.Builder().addStroke(stroke).build()
     val callback = object : GestureResultCallback() {
       override fun onCompleted(gestureDescription: GestureDescription?) {

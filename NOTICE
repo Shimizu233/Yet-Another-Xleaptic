@@ -12,7 +12,8 @@ XLEAPTIC DERIVATIONS
 
 This product contains direct cross-language TypeScript and Kotlin adaptations of:
   xleaptic — https://github.com/uiharuayako/xleaptic
-  Reference revision: adbe51e07b7eb8bcb0f965b8d661d30642770f88
+  Reference revisions: adbe51e07b7eb8bcb0f965b8d661d30642770f88
+  and f0fc5cabe5e42cb1e1aeab66dd5ccb7e826cc7ea (v0.3.1).
   Upstream license: Apache License, Version 2.0.
 
 The adaptations translate and modify the upstream protocol, command queue,
@@ -32,6 +33,10 @@ Upstream-to-current mapping:
   -> android/app/src/main/java/yet/another/xleaptic/RingControlModule.kt
 - protocol/RingProtocolTest.java and protocol/RingTouchTest.java
   -> __tests__/protocol.test.ts
+- desktop/src/protocol.rs wire vectors and tap-window boundary tests
+  -> __tests__/protocol.test.ts
+- GesturePanel.java preview-only gesture handling
+  -> App.tsx
 
 Modified/adapted files carry a prominent header pointing to this NOTICE and
 LICENSE-APACHE. Changes include the TypeScript/Kotlin rewrite, a new native

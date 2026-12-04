@@ -23,8 +23,12 @@ describe('platform-independent ring protocol', () => {
   });
 
   it('encodes gesture mode and find-ring commands with checksum', () => {
-    expect(Array.from(readGestureMode().slice(0, 4))).toEqual([59, 1, 0, 0]);
-    expect(Array.from(writeGestureMode(9).slice(0, 5))).toEqual([59, 2, 0, 9, 0]);
+    expect(Array.from(readGestureMode())).toEqual([
+      0x3b, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x3c,
+    ]);
+    expect(Array.from(writeGestureMode(9))).toEqual([
+      0x3b, 2, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x46,
+    ]);
     expect(Array.from(findRingCommand().slice(0, 3))).toEqual([80, 0x55, 0xaa]);
     for (const frame of [readGestureMode(), writeGestureMode(9), findRingCommand()]) {
       expect(matches(frame, frame[0])).toBe(true);
@@ -35,6 +39,16 @@ describe('platform-independent ring protocol', () => {
   });
 
   it('accepts only valid touch notifications', () => {
+    for (const [opcode, event, check] of [
+      [0x73, 1, 0xa1],
+      [0x78, 2, 0xa7],
+      [0x78, 4, 0xa9],
+    ]) {
+      const frame = Uint8Array.from([
+        opcode, 0x2d, event, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, check,
+      ]);
+      expect(buttonEvent(frame)).toBe(event);
+    }
     const tap = command(0x73, 0x2d, 3);
     expect(buttonEvent(tap)).toBe(3);
     expect(buttonEvent(command(0x78, 0x2d, 2))).toBe(2);
@@ -72,5 +86,22 @@ describe('platform-independent ring protocol', () => {
     decoder.accept(3, 400);
     decoder.reset();
     expect(decoder.flush()).toEqual([]);
+  });
+
+  it('keeps taps at exactly 450ms together and splits them at 451ms', () => {
+    const decoder = new GestureDecoder();
+    expect(decoder.accept(3, 0)).toEqual([]);
+    expect(decoder.accept(3, 450)).toEqual([]);
+    expect(decoder.accept(2, 451)).toEqual(['DOUBLE_TAP', 'SWIPE_UP']);
+
+    expect(decoder.accept(3, 500)).toEqual([]);
+    expect(decoder.accept(3, 600)).toEqual([]);
+    expect(decoder.accept(3, 700)).toEqual(['TRIPLE_TAP']);
+    expect(decoder.flush()).toEqual([]);
+
+    expect(decoder.accept(3, 800)).toEqual([]);
+    expect(decoder.accept(3, 1251)).toEqual(['SINGLE_TAP']);
+    expect(decoder.accept(4, 1300)).toEqual(['SINGLE_TAP', 'LONG_PRESS']);
+    expect(decoder.accept(1, 1301)).toEqual(['SWIPE_DOWN']);
   });
 });

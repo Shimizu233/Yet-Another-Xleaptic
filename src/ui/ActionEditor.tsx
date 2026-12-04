@@ -89,6 +89,9 @@ export function ActionEditor({gesture, binding, onClose, onSave, onTest}: Props)
       <View style={[styles.container, {paddingTop: insets.top}]}>
         <Text style={styles.title}>{GestureLabels[gesture]} · 选择动作</Text>
         <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
+          <Text style={styles.previewHint}>
+            编辑期间，真实戒指手势仅预览、不执行绑定；下方“测试动作”仍会执行当前草稿。
+          </Text>
           <View style={styles.actions}>
             {Actions.map(action => (
               <Pressable
@@ -193,6 +196,7 @@ const styles = StyleSheet.create({
   section: {marginTop: 18, gap: 8},
   sectionTitle: {fontSize: 16, fontWeight: '600', color: '#183d32'},
   hint: {color: '#63776e', lineHeight: 20},
+  previewHint: {color: '#49665a', lineHeight: 20, marginBottom: 12},
   app: {padding: 12, borderRadius: 10, backgroundColor: '#ffffff'},
   appSelected: {backgroundColor: '#dcefe3'},
   appName: {fontSize: 16, color: '#213a31'},

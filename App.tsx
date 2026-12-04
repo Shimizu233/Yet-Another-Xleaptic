@@ -1,3 +1,8 @@
+/*
+ * Includes an adaptation of xleaptic's GesturePanel preview-only behavior.
+ * Upstream license: Apache-2.0; see LICENSE-APACHE and NOTICE.
+ * Modification: React Native preview state integrated with gesture editing.
+ */
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {
   Alert,
@@ -56,10 +61,13 @@ function AppContent() {
   const [busy, setBusy] = useState(false);
   const [logs, setLogs] = useState<string[]>([]);
   const [editing, setEditing] = useState<Gesture | null>(null);
+  const [previewing, setPreviewing] = useState(false);
 
   const controllerRef = useRef<RingController | null>(null);
   const configRef = useRef(config);
   const activeAddressRef = useRef(activeAddress);
+  const editingRef = useRef<Gesture | null>(null);
+  const previewingRef = useRef(false);
   const busyRef = useRef(false);
   const blankBinding = useMemo(emptyBinding, []);
   const emptyRing = useMemo(defaultRingConfig, []);
@@ -94,6 +102,10 @@ function AppContent() {
     const address = activeAddressRef.current;
     const ring = configRef.current.rings[address];
     appendLog(`识别到 ${GestureLabels[gesture]}（${gesture}）`);
+    if (previewingRef.current || editingRef.current !== null) {
+      appendLog('预览模式：仅识别手势，不执行绑定动作');
+      return;
+    }
     if (busyRef.current) {
       appendLog('正在切换或核对戒指模式，已忽略本次动作');
       return;
@@ -109,6 +121,16 @@ function AppContent() {
     }
     native?.executeAction(JSON.stringify({...binding, gesture}));
   }, [appendLog, native]);
+
+  const changePreviewing = useCallback((value: boolean) => {
+    previewingRef.current = value;
+    setPreviewing(value);
+  }, []);
+
+  const changeEditing = useCallback((value: Gesture | null) => {
+    editingRef.current = value;
+    setEditing(value);
+  }, []);
 
   useEffect(() => {
     activeAddressRef.current = activeAddress;
@@ -304,12 +326,20 @@ function AppContent() {
           {Gestures.map(gesture => {
             const binding = currentRing.bindings[gesture] ?? blankBinding;
             return (
-              <Pressable key={gesture} style={styles.gestureRow} onPress={() => setEditing(gesture)}>
+              <Pressable key={gesture} style={styles.gestureRow} onPress={() => changeEditing(gesture)}>
                 <Text style={styles.gestureName}>{GestureLabels[gesture]}</Text>
                 <Text style={styles.bindingName}>{binding.label || ActionLabels[binding.action]}</Text>
               </Pressable>
             );
           })}
+          <Pressable
+            style={[styles.secondaryWideButton, previewing && styles.previewButton]}
+            onPress={() => changePreviewing(!previewing)}>
+            <Text>{previewing ? '关闭预览并允许执行动作' : '预览手势（不执行动作）'}</Text>
+          </Pressable>
+          <Text style={styles.hint}>
+            预览开启或编辑绑定期间，真实戒指手势只写入日志。关闭预览后才会执行绑定动作。
+          </Text>
           <Text style={styles.hint}>
             单击会等待 450ms 以区分双击/三击。戒指连续 5 分钟无触控可能休眠，请先双击触控区唤醒，再做出目标手势。
           </Text>
@@ -332,7 +362,7 @@ function AppContent() {
       <ActionEditor
         gesture={editing}
         binding={editing ? currentRing.bindings[editing] ?? blankBinding : null}
-        onClose={() => setEditing(null)}
+        onClose={() => changeEditing(null)}
         onTest={testBinding}
         onSave={binding => {
           if (editing && selectedAddress) {
@@ -343,7 +373,7 @@ function AppContent() {
           } else {
             appendLog('请先连接并选择一枚戒指，再保存手势绑定');
           }
-          setEditing(null);
+          changeEditing(null);
         }}
       />
     </View>
@@ -365,6 +395,7 @@ const styles = StyleSheet.create({
   primaryText: {color: '#ffffff', fontWeight: '700'},
   secondaryButton: {backgroundColor: '#e1e8e2', borderRadius: 12, padding: 14, alignItems: 'center', minWidth: 90},
   secondaryWideButton: {backgroundColor: '#e1e8e2', borderRadius: 12, padding: 13, alignItems: 'center'},
+  previewButton: {backgroundColor: '#cfe8d8'},
   disabled: {opacity: 0.4},
   section: {backgroundColor: '#ffffff', borderRadius: 16, padding: 14, gap: 9},
   sectionTitle: {fontSize: 18, fontWeight: '700', color: '#213e33'},
