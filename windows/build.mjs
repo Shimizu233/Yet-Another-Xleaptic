@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /*
  * Windows 原型构建：先用 esbuild 打包三个入口，再按需构建 C# 原生助手。
+ * --publish 额外生成 win-x64 自包含单文件助手，供 electron-builder 内嵌。
  *
  * - main.mts     → windows/dist/main.js    (CJS, electron 保持 external)
  * - preload.mts  → windows/dist/preload.js (CJS, electron 保持 external)
@@ -16,7 +17,9 @@ import {fileURLToPath} from 'node:url';
 import {build} from 'esbuild';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
+const projectRoot = path.resolve(here, '..');
 const dist = path.join(here, 'dist');
+const publishNative = process.argv.includes('--publish');
 const generatedBanner = {
   js: '/* eslint-disable */\n/* 由 windows/build.mjs 生成，请勿手工编辑。 */',
 };
@@ -60,13 +63,18 @@ async function bundleAll() {
   for (const file of ['index.html', 'style.css']) {
     copyFileSync(path.join(here, file), path.join(dist, file));
   }
+  const licenses = path.join(dist, 'licenses');
+  mkdirSync(licenses, {recursive: true});
+  for (const file of ['LICENSE', 'LICENSE-APACHE', 'LICENSE-REACT-NATIVE', 'NOTICE']) {
+    copyFileSync(path.join(projectRoot, file), path.join(licenses, file));
+  }
 }
 
-function runDotnet(args, cwd) {
+function runCommand(command, args, cwd) {
   return new Promise(resolve => {
-    const child = spawn('dotnet', args, {cwd, stdio: 'inherit', windowsHide: true});
+    const child = spawn(command, args, {cwd, stdio: 'inherit', windowsHide: true});
     child.on('error', error => {
-      console.error(`[windows] 无法启动 dotnet：${error.message}`);
+      console.error(`[windows] 无法启动 ${command}：${error.message}`);
       resolve(1);
     });
     child.on('exit', code => resolve(code ?? 1));
@@ -84,9 +92,30 @@ if (!existsSync(nativeProject)) {
   process.exit(0);
 }
 
-const code = await runDotnet(['build', nativeProject, '-c', 'Release', '--nologo'], here);
+const publishDir = path.join(here, 'native', 'publish', 'win-x64');
+const publishExe = path.join(publishDir, 'YAXleaptic.Native.exe');
+const dotnetArgs = publishNative
+  ? [
+      'publish', nativeProject, '-c', 'Release', '-r', 'win-x64', '--self-contained', 'true',
+      '-p:PublishSingleFile=true', '-p:IncludeNativeLibrariesForSelfExtract=true',
+      '-p:EnableCompressionInSingleFile=true', '-p:DebugType=None', '-p:DebugSymbols=false',
+      '--nologo', '-o', publishDir,
+    ]
+  : ['build', nativeProject, '-c', 'Release', '--nologo'];
+const code = await runCommand('dotnet', dotnetArgs, here);
 if (code !== 0) {
-  console.error(`[windows] dotnet build 失败（退出码 ${code}）。`);
+  console.error(`[windows] dotnet ${publishNative ? 'publish' : 'build'} 失败（退出码 ${code}）。`);
   process.exit(code);
 }
-console.log('[windows] .NET 原生助手构建完成。');
+if (publishNative) {
+  if (!existsSync(publishExe)) {
+    console.error(`[windows] 单文件助手不存在：${publishExe}`);
+    process.exit(1);
+  }
+  const selfTest = await runCommand(publishExe, ['--self-test'], here);
+  if (selfTest !== 0) {
+    console.error(`[windows] 单文件助手自测失败（退出码 ${selfTest}）。`);
+    process.exit(selfTest);
+  }
+}
+console.log(`[windows] .NET 原生助手${publishNative ? '单文件发布与自测' : '构建'}完成。`);

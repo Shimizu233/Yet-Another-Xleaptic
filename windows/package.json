@@ -1,0 +1,8 @@
+{
+  "name": "yet-another-xleaptic-windows",
+  "version": "0.1.0",
+  "private": true,
+  "description": "YAXleaptic Windows gesture-control prototype",
+  "author": "YAXleaptic contributors",
+  "main": "dist/main.js"
+}

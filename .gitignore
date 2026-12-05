@@ -25,5 +25,7 @@ local.properties
 
 # Windows 桌面原型
 windows/dist/
+windows/release/
 windows/native/bin/
 windows/native/obj/
+windows/native/publish/

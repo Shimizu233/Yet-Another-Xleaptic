@@ -1,7 +1,8 @@
 packages: []
 nodeLinker: hoisted
-# pnpm 12 默认阻止依赖的安装脚本；这两个包需要放行才不会被 ERR_PNPM_IGNORED_BUILDS 中断。
-# esbuild 的脚本会校验平台二进制，electron 的脚本（若该版本带）会下载运行时。
+# pnpm 12 默认阻止依赖的安装脚本；只放行桌面构建实际需要的三个包。
+# esbuild 校验平台二进制，electron 准备运行时，electron-winstaller 是打包器的 Windows 辅助依赖。
 allowBuilds:
   electron: true
+  electron-winstaller: true
   esbuild: true

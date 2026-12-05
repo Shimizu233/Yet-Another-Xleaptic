@@ -188,6 +188,9 @@ function pushState(): void {
 function nativeExePath(): string {
   const override = process.env.YAX_NATIVE_EXE;
   if (override && override.trim() !== '') return override.trim();
+  if (app.isPackaged) {
+    return path.join(process.resourcesPath, 'native', 'YAXleaptic.Native.exe');
+  }
   return path.join(__dirname, '..', NATIVE_EXE_RELATIVE);
 }
 

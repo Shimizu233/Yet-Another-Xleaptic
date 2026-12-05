@@ -1,0 +1,21 @@
+appId: yet.another.xleaptic.windows
+productName: YAXleaptic Windows
+electronVersion: 45.6.0
+compression: maximum
+npmRebuild: false
+directories:
+  output: release
+files:
+  - dist/**/*
+  - "!node_modules/**/*"
+extraResources:
+  - from: native/publish/win-x64
+    to: native
+    filter:
+      - YAXleaptic.Native.exe
+win:
+  target: portable
+portable:
+  artifactName: YAXleaptic-Windows-x64.exe
+  unpackDirName: YAXleaptic-Windows
+  requestExecutionLevel: user

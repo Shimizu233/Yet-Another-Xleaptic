@@ -50,9 +50,11 @@ android/app/build/outputs/apk/release/app-release.apk
 pnpm windows:typecheck
 pnpm windows:build
 pnpm windows:start
+# 可选：生成单文件便携测试 EXE
+pnpm windows:package
 ```
 
-详细使用顺序、快捷键语法和安全边界见 [Windows 原型说明](windows/README.md)。`windows:start` 会打开桌面窗口；当前命令是开发构建流程，不生成 Release 或安装包。
+详细使用顺序、快捷键语法和安全边界见 [Windows 原型说明](windows/README.md)。`windows:start` 会打开桌面窗口；`windows:package` 只生成 `windows/release/YAXleaptic-Windows-x64.exe` 供本地测试，不创建 GitHub Release 或安装包。
 
 SDK 路径通过 `ANDROID_HOME` / `ANDROID_SDK_ROOT` 或本机 `android/local.properties` 提供；后者已被 Git 忽略。提交不包含内部目录 `.inner/`。
 

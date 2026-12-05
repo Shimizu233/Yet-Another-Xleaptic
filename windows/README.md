@@ -54,12 +54,20 @@ pnpm windows:build
 # 打包后启动（会打开桌面窗口）
 pnpm windows:start
 
+# 生成自包含的 Windows x64 单文件便携程序
+pnpm windows:package
+
 # 单测
 pnpm test -- --runInBand
 ```
 
 `pnpm windows:build` 在 `windows/native/YAXleaptic.Native.csproj` 缺失时只做 esbuild 并打印提示，
 这样界面可以先单独验收；工程存在但编译失败时会以非零退出码结束。
+
+`pnpm windows:package` 会额外执行 `dotnet publish --self-contained` 和原生助手自测，然后用
+electron-builder 生成 `windows/release/YAXleaptic-Windows-x64.exe`。这是不需要安装 Node/.NET 的
+Portable 测试程序；Electron 与原生助手会随包释放到临时目录，退出时关闭。它没有代码签名，
+首次运行可能出现 SmartScreen。配置仍写入 `%APPDATA%\yet-another-xleaptic`，不随 EXE 携带。
 
 原生助手预期路径：
 
